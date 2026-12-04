@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>Privacy Policy | Aurora Christmas Snowfall 3D</title>
+  <meta name="description" content="Official animated privacy policy and interactive 3D showcase for Aurora Christmas Snowfall 3D by youyouboydragon_studio." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Animated Aurora Reading Progress Beam -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true">
+    <span class="progress-comet"></span>
+  </div>
+
+  <!-- Full-Viewport Animated Aurora, Starfield, Shooting Stars & Snow Canvas -->
+  <canvas id="bg-aurora-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cursor Sparkle Canvas -->
+  <canvas id="cursor-sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-halo">
+          <img class="brand-icon" src="./assets/icon.png" alt="Aurora Christmas Snowfall 3D" />
+        </span>
+        <span>
+          <span class="brand-name">Aurora Christmas Snowfall 3D</span>
+          <span class="brand-sub" data-i18n="brandSub">公式プライバシーポリシー</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#overview" data-i18n="navOverview">概要</a>
+          <a href="#features" data-i18n="navFeatures">収録体験</a>
+          <a href="#policy" data-i18n="navPolicy">ポリシー</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+          <a href="#contact" data-i18n="navContact">お問い合わせ</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" type="button" data-lang="ja">日本語</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- Hero Section + Live Interactive 3D Aurora & Christmas Tree Showcase -->
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          <span data-i18n="heroBadge">完全オフライン対応 · 個人データ収集ゼロ</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroTitlePre">揺らめくオーロラと降雪の聖夜を、</span><br />
+          <span class="aurora-text" data-i18n="heroTitleAccent">最高の安心とプライバシーとともに。</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          Windows 向け3Dデスクトップインテリア「Aurora Christmas Snowfall 3D」は、お客様の個人情報・位置情報・利用履歴を一切収集しません。6種のクリスマスツリー、文字を使わない高精細オーロラ、脚を動かして駆ける3Dサンタ＆トナカイ、10種の冬景色をすべてローカルで描画します。
+        </p>
+
+        <!-- Live Luxon Clock & Countdown Ribbon -->
+        <div class="luxon-live-strip tilt-card">
+          <div>
+            <div class="luxon-label" data-i18n="liveClockLabel">Luxon リアルタイム聖夜時計</div>
+            <div id="live-clock-val" class="luxon-time">--:--:--</div>
+          </div>
+          <div class="luxon-divider"></div>
+          <div>
+            <div class="luxon-label" data-i18n="liveCountdownLabel">クリスマスカウントダウン</div>
+            <div id="live-countdown-val" class="luxon-countdown">---</div>
+          </div>
+        </div>
+
+        <div class="hero-meta-row">
+          <div class="meta-chip"><span data-i18n="chipVersionLabel">対象バージョン</span>: <strong>v1.0.0</strong></div>
+          <div class="meta-chip"><span data-i18n="chipUpdatedLabel">最終改定日</span>: <strong data-i18n="chipUpdatedVal">2026年12月5日</strong></div>
+          <div class="meta-chip"><span data-i18n="chipDevLabel">開発者</span>: <strong>youyouboydragon_studio</strong></div>
+        </div>
+      </div>
+
+      <!-- Real-Time Interactive WebGL 3D Showcase -->
+      <div class="preview-card tilt-card">
+        <div class="preview-header">
+          <span class="live-pill"><span class="live-dot"></span> <span data-i18n="previewTitle">ライブ 3D オーロラ＆ツリー体験</span></span>
+          <span class="preview-hint-top" data-i18n="previewHintTop">ドラッグ回転 · クリックで磁気波</span>
+        </div>
+
+        <div class="preview-stage">
+          <canvas id="hero-3d-canvas"></canvas>
+          <div id="preview-overlay-tag" class="preview-overlay-tag">Nordic Pine · Emerald Dream</div>
+        </div>
+
+        <div class="preview-controls">
+          <div class="ctrl-row">
+            <span class="ctrl-label" data-i18n="ctrlTree">ツリー</span>
+            <div class="pill-group" id="preview-tree-pills">
+              <button class="mini-chip active" type="button" data-tree="nordic">Nordic</button>
+              <button class="mini-chip" type="button" data-tree="crystal">Crystal</button>
+              <button class="mini-chip" type="button" data-tree="spiral">Spiral</button>
+              <button class="mini-chip" type="button" data-tree="aurora">Spirit</button>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label" data-i18n="ctrlSnow">降雪量</span>
+            <input id="preview-snow-range" type="range" min="0" max="1" step="0.02" value="0.72" />
+            <span id="preview-snow-val" class="ctrl-val">72%</span>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label" data-i18n="ctrlTheme">極光テーマ</span>
+            <div class="theme-pills" role="group" aria-label="Aurora Themes">
+              <button class="preview-theme-btn active" type="button" data-theme="emerald" title="Emerald & Violet" style="background:linear-gradient(135deg,#16ff98,#1dd8ff,#a43dff);"></button>
+              <button class="preview-theme-btn" type="button" data-theme="holly" title="Holly Crimson & Gold" style="background:linear-gradient(135deg,#1ef28d,#ff4268,#ffd257);"></button>
+              <button class="preview-theme-btn" type="button" data-theme="glacial" title="Glacial Cyan" style="background:linear-gradient(135deg,#57fbff,#4d98ff,#b8dcff);"></button>
+              <button class="preview-theme-btn" type="button" data-theme="champagne" title="Champagne Gold" style="background:linear-gradient(135deg,#63ffce,#ffd86b,#ff9657);"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Privacy Pillars -->
+    <section id="overview" class="pillars-grid">
+      <article class="pillar-card tilt-card reveal">
+        <div class="pillar-orbit">✦</div>
+        <h2 data-i18n="pillar1Title">完全個人データ・ゼロ収集</h2>
+        <p data-i18n="pillar1Desc">氏名・メールアドレス・端末ID・IPログ・位置情報・操作履歴などの個人データおよび行動分析（テレメトリ）を一切収集しません。</p>
+      </article>
+      <article class="pillar-card tilt-card reveal">
+        <div class="pillar-orbit">❄</div>
+        <h2 data-i18n="pillar2Title">最小限の公開時刻同期のみ</h2>
+        <p data-i18n="pillar2Desc">広告SDKやトラッカーは皆無です。時刻補正がONの場合のみ無料の公開HTTPS時刻サーバーへ匿名の時刻確認を行い、オフラインでも動作します。</p>
+      </article>
+      <article class="pillar-card tilt-card reveal">
+        <div class="pillar-orbit">🌲</div>
+        <h2 data-i18n="pillar3Title">設定はPCローカルのみ保存</h2>
+        <p data-i18n="pillar3Desc">選択した背景10種・ツリー6種・雪の量・お気に入りスロット・音響バランスなどは、お客様のWindows端末内にのみ保存されます。</p>
+      </article>
+    </section>
+
+    <!-- Animated Paid-Edition Feature Highlights Strip -->
+    <section id="features" class="showcase-strip reveal">
+      <div class="section-header-bar">
+        <span class="aurora-bullet">✦</span>
+        <h2 data-i18n="featuresHeading">有料版アプリの主な収録機能（すべてローカル処理）</h2>
+      </div>
+      <div class="feature-marquee-grid">
+        <div class="feature-chip-card tilt-card">
+          <div class="fc-num">10</div>
+          <div class="fc-title" data-i18n="f1Title">冬景ロケーション</div>
+          <div class="fc-desc" data-i18n="f1Desc">凍った湖畔・フィヨルド・雪村・大聖堂・灯台・結晶峡谷など</div>
+        </div>
+        <div class="feature-chip-card tilt-card">
+          <div class="fc-num">6×6</div>
+          <div class="fc-title" data-i18n="f2Title">ツリー＆オーロラ造形</div>
+          <div class="fc-desc" data-i18n="f2Desc">汽車が走るグランドツリー等6種×多層GLSLオーロラ6形状</div>
+        </div>
+        <div class="feature-chip-card tilt-card">
+          <div class="fc-num">3D</div>
+          <div class="fc-title" data-i18n="f3Title">脚駆動サンタ＆トナカイ</div>
+          <div class="fc-desc" data-i18n="f3Desc">関節が躍動する5頭のトナカイ隊と星屑トレイル</div>
+        </div>
+        <div class="feature-chip-card tilt-card">
+          <div class="fc-num">0–100%</div>
+          <div class="fc-title" data-i18n="f4Title">3層降雪＆プロシージャル音</div>
+          <div class="fc-desc" data-i18n="f4Desc">雪量・風速・雪質・オリジナル環境音を自在に調整</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policy Clauses -->
+    <section id="policy">
+      <div class="section-header-bar reveal">
+        <span class="aurora-bullet">✦</span>
+        <h2 data-i18n="policySectionHeading">プライバシーポリシー条項</h2>
+      </div>
+
+      <div class="policy-grid">
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">01</span><span data-i18n="p1Title">取得する情報について（データ収集ゼロ）</span></h3>
+          <p data-i18n="p1Body">「Aurora Christmas Snowfall 3D」は、お客様の氏名・メールアドレス・IPアドレス・端末識別子・位置情報・広告ID・クラッシュログや行動統計（テレメトリ）を一切収集、保存、第三者提供しません。</p>
+        </article>
+
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">02</span><span data-i18n="p2Title">端末内に保存される設定データ</span></h3>
+          <p data-i18n="p2Body">次回起動時に前回の表現を再現するため、お客様が設定した表示カスタマイズのみをお使いの Windows PC 内にローカル保存します。この設定ファイルが外部サーバーへ送信されることはありません。</p>
+          <ul>
+            <li data-i18n="p2List1">保存場所：<code>%APPDATA%\aurora-christmas-snowfall-3d\settings.json</code></li>
+            <li data-i18n="p2List2">保存内容：背景ロケーション、クリスマスツリー造形・電飾・サイズ、オーロラ形状・テーマ、雪の量・雪質・風速、サンタ・天体設定、環境音バランス、お気に入りスロット、時計・マルチモニター設定</li>
+            <li data-i18n="p2List3">削除方法：アプリのアンインストール、または上記フォルダの削除により完全に消去できます。</li>
+          </ul>
+        </article>
+
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">03</span><span data-i18n="p3Title">外部通信（公開時刻同期のみ）</span></h3>
+          <p data-i18n="p3Body">本アプリに広告ネットワークやアクセス解析SDKは一切組み込まれていません。「公開HTTPS時刻サーバーで自動補正」が有効な間のみ、正確な時刻・クリスマスカウントダウン表示のための誤差算出（RTT補正）を目的として、公開タイムソース（Cloudflare / Google / Microsoft / timeapi.io）へ匿名のリクエストを送信します。この機能は設定画面からいつでもOFFにできます。</p>
+        </article>
+
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">04</span><span data-i18n="p4Title">Windows OS 機能・権限の利用範囲</span></h3>
+          <p data-i18n="p4Body">デスクトップインテリア体験を提供するため、以下のローカル OS 機能のみを使用し、カメラ・マイク・位置情報・個人ファイルへのアクセス権限は一切要求しません（システム側で拒否設定済み）。</p>
+          <ul>
+            <li data-i18n="p4List1"><strong>時刻の算出</strong>：外部ライブラリ「Luxon」とシステム時計（および任意のHTTPS誤差補正値）を組み合わせ、ローカルで正確な時刻とカウントダウンを計算します。</li>
+            <li data-i18n="p4List2"><strong>ディスプレイ配置情報</strong>：マルチモニター環境でフルスクリーンウィンドウを適切に配置するためローカル参照のみ行います。</li>
+            <li data-i18n="p4List3"><strong>スリープ抑止（任意設定）</strong>：「画面スリープを抑止」がONの間のみ、Windows の省電力APIを用いて画面消灯を防ぎます。</li>
+          </ul>
+        </article>
+
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">05</span><span data-i18n="p5Title">同梱ライブラリおよび音響生成</span></h3>
+          <p data-i18n="p5Body">本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon）をパッケージ内にローカル同梱しています。また環境音・クリスマス音楽は Web Audio API による完全オリジナルのプロシージャル生成であり、外部音源の取得や通信は行いません。</p>
+        </article>
+
+        <article class="policy-card tilt-card reveal">
+          <h3><span class="policy-num">06</span><span data-i18n="p6Title">お子様のプライバシーおよび改定</span></h3>
+          <p data-i18n="p6Body">個人情報を一切扱わないため、13歳未満のお子様を含む全年齢層の方に安心してお使いいただけます。今後ポリシーを変更する場合は、本ページ上の最終改定日を更新して公開いたします。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="faq-card reveal">
+      <div class="section-header-bar">
+        <span class="aurora-bullet">✦</span>
+        <h2 data-i18n="faqHeading">よくあるご質問（FAQ）</h2>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" type="button">
+          <span data-i18n="faq1Q">インターネットに接続していない環境でも動きますか？</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n="faq1A">はい。3Dエンジン（Three.js）・日付ライブラリ（Luxon）・シェーダー・プロシージャル音響生成のすべてがアプリ本体内に同梱されているため、完全オフラインでも全機能が美しく動作します。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span data-i18n="faq2Q">Webカメラやマイク、PC内のファイルへアクセスしますか？</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n="faq2A">一切アクセスしません。権限要求ハンドラーでカメラ・マイク・通知・位置情報等をすべて拒否するよう設計されています。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span data-i18n="faq3Q">なぜ有料版なのに容量がコンパクトなのですか？</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n="faq3A">重い動画ループや大量の音声ファイルを埋め込む代わりに、GPUのリアルタイムGLSLシェーダー・3Dジオメトリ・Web Audio音響合成で10種の背景と6種のツリーを生成しているため、高画質（4K対応）でありながら軽量で高速に動作します。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Banner -->
+    <section id="contact" class="contact-banner tilt-card reveal">
+      <div>
+        <h2 data-i18n="contactTitle">お問い合わせ・サポート</h2>
+        <p data-i18n="contactDesc">プライバシーポリシーやご購入後のサポートに関するご質問は、以下の窓口までお気軽にご連絡ください。</p>
+        <p class="email-line"><code>youyouboydragon.dev.support@gmail.com</code></p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn-primary" href="mailto:youyouboydragon.dev.support@gmail.com?subject=Aurora%20Christmas%20Snowfall%203D%20Support">
+          <span>✦</span> <span data-i18n="btnEmail">メールで問い合わせる</span>
+        </a>
+        <button id="btn-copy-email" class="btn-secondary" type="button">
+          <span data-i18n="btnCopy">アドレスをコピー</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span data-i18n="footerLeft">© 2026 youyouboydragon_studio — Aurora Christmas Snowfall 3D</span>
+      <span>Microsoft Store Ready · Zero Telemetry · Pure 3D Aurora</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
