@@ -577,7 +577,10 @@ let previewTreeStyle = 'nordic';
   syncSize();
   window.addEventListener('resize', syncSize);
 
-  scene.add(new THREE.AmbientLight('#82c2ff', 0.65));
+  scene.add(new THREE.AmbientLight('#82c2ff', 0.72));
+  const dirFill = new THREE.DirectionalLight('#e6f2ff', 1.15);
+  dirFill.position.set(3, 7, 8);
+  scene.add(dirFill);
   const keyLight = new THREE.PointLight('#ffe088', 4.5, 22);
   keyLight.position.set(0, 3.5, 3);
   scene.add(keyLight);
@@ -783,54 +786,528 @@ let previewTreeStyle = 'nordic';
       depthWrite: false
     });
     treeHolder.add(new THREE.Points(geo, treeLightsMat));
+
+    // Gift boxes around the base of the preview tree
+    const giftCols = ['#c91f37', '#147849', '#d69924', '#225ec7', '#8a33c2'];
+    const ribCols = ['#ffe484', '#ffffff', '#ff5a7a', '#8cf5ff'];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.22;
+      const dist = 1.55 + (i % 2) * 0.28;
+      const w = 0.32 + (i % 3) * 0.06;
+      const h = 0.26 + ((i + 1) % 3) * 0.06;
+      const gBox = new THREE.Group();
+      gBox.position.set(Math.cos(a) * dist, h * 0.5 + 0.02, Math.sin(a) * dist);
+      gBox.rotation.y = a;
+      const bMat = new THREE.MeshStandardMaterial({ color: giftCols[i % giftCols.length], roughness: 0.32, metalness: 0.22 });
+      const rMat = new THREE.MeshStandardMaterial({ color: ribCols[i % ribCols.length], emissive: ribCols[i % ribCols.length], emissiveIntensity: 0.35, metalness: 0.7 });
+      gBox.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, w), bMat));
+      gBox.add(new THREE.Mesh(new THREE.BoxGeometry(w + 0.025, h + 0.02, 0.045), rMat));
+      gBox.add(new THREE.Mesh(new THREE.BoxGeometry(0.045, h + 0.02, w + 0.025), rMat));
+      treeHolder.add(gBox);
+    }
   }
   buildPreviewTree('nordic');
 
-  // Mini Articulated Reindeer & Sleigh circling smoothly
-  const santaPivot = new THREE.Group();
-  santaPivot.position.y = 4.2;
-  scene.add(santaPivot);
+  // Sculpted 3D Reindeer & Ornate Sleigh matching desktop edition (head/Rudolph always leads forward along +Z)
+  function createHeroAntler(antlerMat, side) {
+    const g = new THREE.Group();
+    const mainCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(side * 0.08, 0.22, -0.08),
+      new THREE.Vector3(side * 0.19, 0.48, -0.04),
+      new THREE.Vector3(side * 0.24, 0.72, 0.14),
+      new THREE.Vector3(side * 0.18, 0.88, 0.30)
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(mainCurve, 14, 0.022, 6, false), antlerMat));
 
-  const sleighMesh = new THREE.Group();
-  sleighMesh.position.set(3.4, 0, 0);
-  const hull = new THREE.Mesh(
-    new THREE.BoxGeometry(0.38, 0.22, 0.68),
-    new THREE.MeshStandardMaterial({ color: '#c91b33', emissive: '#6e0b1a', emissiveIntensity: 0.4 })
-  );
-  sleighMesh.add(hull);
-  const deerLegs = [];
-  for (let d = 0; d < 2; d++) {
-    const deer = new THREE.Group();
-    deer.position.set(0, 0.08, 0.78 + d * 0.72);
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.16, 0.38),
-      new THREE.MeshStandardMaterial({ color: '#7d4d2c' })
-    );
-    deer.add(body);
-    if (d === 1) {
-      const redNose = new THREE.Mesh(
-        new THREE.SphereGeometry(0.045, 6, 6),
-        new THREE.MeshBasicMaterial({ color: '#ff2b44' })
+    const browCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 0.04, 0.11, -0.04),
+      new THREE.Vector3(side * 0.06, 0.22, 0.18),
+      new THREE.Vector3(side * 0.03, 0.34, 0.30)
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(browCurve, 8, 0.015, 5, false), antlerMat));
+
+    const midTine = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 0.16, 0.42, -0.05),
+      new THREE.Vector3(side * 0.28, 0.58, 0.06),
+      new THREE.Vector3(side * 0.32, 0.72, 0.16)
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(midTine, 8, 0.014, 5, false), antlerMat));
+    return g;
+  }
+
+  function createHeroReindeer(isLead) {
+    const root = new THREE.Group();
+    const furMat = new THREE.MeshStandardMaterial({
+      color: isLead ? '#8a5838' : '#7a4d30',
+      emissive: '#2b160a',
+      emissiveIntensity: 0.35,
+      roughness: 0.72,
+      metalness: 0.05
+    });
+    const whiteManeMat = new THREE.MeshStandardMaterial({
+      color: '#edeff5',
+      emissive: '#38465c',
+      emissiveIntensity: 0.35,
+      roughness: 0.85
+    });
+    const antlerMat = new THREE.MeshStandardMaterial({
+      color: '#c9b28d',
+      emissive: '#3a2d1b',
+      emissiveIntensity: 0.28,
+      roughness: 0.55
+    });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: '#4a2016', roughness: 0.5, metalness: 0.2 });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: '#ffd25a',
+      emissive: '#c48318',
+      emissiveIntensity: 0.75,
+      metalness: 0.8,
+      roughness: 0.22
+    });
+    const hoofMat = new THREE.MeshStandardMaterial({ color: '#1c1512', roughness: 0.45 });
+
+    const chestBarrel = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), furMat);
+    chestBarrel.scale.set(0.86, 0.96, 1.22);
+    chestBarrel.position.set(0, 0.04, 0.24);
+    root.add(chestBarrel);
+
+    const midTorso = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 0.62, 6, 10), furMat);
+    midTorso.rotation.x = Math.PI / 2;
+    midTorso.position.set(0, 0.02, -0.02);
+    root.add(midTorso);
+
+    const hindQuarter = new THREE.Mesh(new THREE.SphereGeometry(0.27, 10, 8), furMat);
+    hindQuarter.scale.set(0.86, 0.95, 1.15);
+    hindQuarter.position.set(0, 0.03, -0.34);
+    root.add(hindQuarter);
+
+    const ruffGroup = new THREE.Group();
+    ruffGroup.position.set(0, 0.03, 0.42);
+    const mainRuff = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), whiteManeMat);
+    mainRuff.scale.set(0.86, 1.15, 0.92);
+    ruffGroup.add(mainRuff);
+    const lowerRuff = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.34, 8), whiteManeMat);
+    lowerRuff.rotation.x = Math.PI + 0.35;
+    lowerRuff.position.set(0, -0.18, 0.05);
+    ruffGroup.add(lowerRuff);
+    root.add(ruffGroup);
+
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 8), whiteManeMat);
+    tail.position.set(0, 0.16, -0.62);
+    tail.rotation.x = -0.85;
+    root.add(tail);
+
+    const strapChest = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.035, 6, 16), leatherMat);
+    strapChest.position.set(0, 0.04, 0.26);
+    strapChest.rotation.x = 0.38;
+    root.add(strapChest);
+
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032, 5, 5),
+        new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? '#ffe588' : '#ffb84d' })
       );
-      redNose.position.set(0, 0.14, 0.25);
-      deer.add(redNose);
+      bulb.position.set(Math.cos(a) * 0.295, 0.04 + Math.sin(a) * 0.295, 0.26 - Math.sin(a) * 0.11);
+      root.add(bulb);
     }
-    const legPair = [];
-    for (const lx of [-0.06, 0.06]) {
-      for (const lz of [0.12, -0.12]) {
-        const leg = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.022, 0.018, 0.24, 5),
-          new THREE.MeshStandardMaterial({ color: '#643d22' })
-        );
-        leg.position.set(lx, -0.14, lz);
-        deer.add(leg);
-        legPair.push({ leg, isFront: lz > 0, side: lx > 0 ? 1 : 0 });
+
+    const neckPivot = new THREE.Group();
+    neckPivot.position.set(0, 0.14, 0.38);
+    root.add(neckPivot);
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.23, 0.56, 10), furMat);
+    neck.position.set(0, 0.24, 0.14);
+    neck.rotation.x = 0.45;
+    neckPivot.add(neck);
+
+    const neckMane = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.21, 0.42, 8), whiteManeMat);
+    neckMane.position.set(0, 0.14, 0.19);
+    neckMane.rotation.x = 0.45;
+    neckPivot.add(neckMane);
+
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0.48, 0.28);
+    neckPivot.add(headPivot);
+
+    headPivot.add(new THREE.Mesh(new THREE.SphereGeometry(0.165, 10, 8), furMat));
+
+    const muzzle = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.22, 5, 8), furMat);
+    muzzle.rotation.x = Math.PI / 2 + 0.18;
+    muzzle.position.set(0, -0.05, 0.18);
+    headPivot.add(muzzle);
+
+    const bridle = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.018, 6, 12), goldMat);
+    bridle.position.set(0, -0.03, 0.16);
+    headPivot.add(bridle);
+
+    for (const s of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.16, 6), furMat);
+      ear.position.set(s * 0.13, 0.08, -0.06);
+      ear.rotation.z = -s * 0.72;
+      ear.rotation.x = -0.2;
+      headPivot.add(ear);
+
+      const antler = createHeroAntler(antlerMat, s);
+      antler.position.set(s * 0.06, 0.13, -0.02);
+      headPivot.add(antler);
+    }
+
+    const noseMat = isLead
+      ? new THREE.MeshStandardMaterial({ color: '#ff2b44', emissive: '#ff1f3d', emissiveIntensity: 2.6, roughness: 0.2 })
+      : new THREE.MeshStandardMaterial({ color: '#1b1311', roughness: 0.4 });
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(isLead ? 0.065 : 0.042, 8, 8), noseMat);
+    nose.position.set(0, -0.06, 0.31);
+    headPivot.add(nose);
+
+    if (isLead) {
+      const noseGlow = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: softGlowTex,
+          color: '#ff3b52',
+          transparent: true,
+          opacity: 0.9,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      noseGlow.scale.set(0.75, 0.75, 1);
+      nose.add(noseGlow);
+    }
+
+    const makeLeg = (x, y, z, isFront) => {
+      const upperPivot = new THREE.Group();
+      upperPivot.position.set(x, y, z);
+
+      const upperBone = new THREE.Mesh(
+        new THREE.CylinderGeometry(isFront ? 0.062 : 0.082, 0.046, 0.38, 7),
+        furMat
+      );
+      upperBone.position.y = -0.19;
+      upperPivot.add(upperBone);
+
+      const lowerPivot = new THREE.Group();
+      lowerPivot.position.set(0, -0.37, 0);
+      upperPivot.add(lowerPivot);
+
+      const lowerBone = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.032, 0.36, 7), furMat);
+      lowerBone.position.y = -0.18;
+      lowerPivot.add(lowerBone);
+
+      const fetlock = new THREE.Mesh(new THREE.SphereGeometry(0.038, 6, 6), whiteManeMat);
+      fetlock.position.y = -0.34;
+      lowerPivot.add(fetlock);
+
+      const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.048, 0.075, 6), hoofMat);
+      hoof.position.set(0, -0.39, 0.02);
+      lowerPivot.add(hoof);
+
+      root.add(upperPivot);
+      return { upperPivot, lowerPivot, isFront };
+    };
+
+    const legs = {
+      fl: makeLeg(-0.15, -0.08, 0.34, true),
+      fr: makeLeg(0.15, -0.08, 0.34, true),
+      bl: makeLeg(-0.15, -0.08, -0.36, false),
+      br: makeLeg(0.15, -0.08, -0.36, false)
+    };
+
+    return { root, neckPivot, headPivot, tail, legs };
+  }
+
+  function createHeroOrnateSleighAndSanta() {
+    const group = new THREE.Group();
+    const sleighRed = new THREE.MeshStandardMaterial({
+      color: '#b81026',
+      emissive: '#3d040c',
+      emissiveIntensity: 0.42,
+      roughness: 0.28,
+      metalness: 0.25
+    });
+    const goldTrim = new THREE.MeshStandardMaterial({
+      color: '#ffd257',
+      emissive: '#a66d14',
+      emissiveIntensity: 0.65,
+      metalness: 0.85,
+      roughness: 0.2
+    });
+    const furWhite = new THREE.MeshStandardMaterial({
+      color: '#f2f6ff',
+      emissive: '#334054',
+      emissiveIntensity: 0.25,
+      roughness: 0.85
+    });
+    const santaRed = new THREE.MeshStandardMaterial({
+      color: '#c9142b',
+      emissive: '#42050d',
+      emissiveIntensity: 0.38,
+      roughness: 0.65
+    });
+    const skinMat = new THREE.MeshStandardMaterial({
+      color: '#f5c2a0',
+      emissive: '#3b2418',
+      emissiveIntensity: 0.22,
+      roughness: 0.65
+    });
+    const beltMat = new THREE.MeshStandardMaterial({ color: '#1a1514', roughness: 0.4 });
+
+    const sleighShape = new THREE.Shape();
+    sleighShape.moveTo(-0.98, 0.22);
+    sleighShape.quadraticCurveTo(-1.12, 0.92, -0.78, 1.12);
+    sleighShape.quadraticCurveTo(-0.42, 1.05, -0.30, 0.62);
+    sleighShape.quadraticCurveTo(0.10, 0.56, 0.52, 0.72);
+    sleighShape.quadraticCurveTo(0.95, 0.88, 1.06, 0.62);
+    sleighShape.quadraticCurveTo(0.96, 0.24, 0.65, 0.22);
+    sleighShape.closePath();
+
+    const hullGeo = new THREE.ExtrudeGeometry(sleighShape, {
+      depth: 1.08,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      steps: 1,
+      bevelSize: 0.04,
+      bevelThickness: 0.04
+    });
+    hullGeo.center();
+    const hullMesh = new THREE.Mesh(hullGeo, sleighRed);
+    hullMesh.rotation.y = -Math.PI / 2;
+    hullMesh.position.set(0, 0.65, 0);
+    group.add(hullMesh);
+
+    for (const sx of [-0.48, 0.48]) {
+      const runnerCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(sx, 0.42, -1.25),
+        new THREE.Vector3(sx, 0.14, -1.05),
+        new THREE.Vector3(sx, 0.05, -0.4),
+        new THREE.Vector3(sx, 0.05, 0.55),
+        new THREE.Vector3(sx, 0.22, 1.15),
+        new THREE.Vector3(sx, 0.52, 1.28),
+        new THREE.Vector3(sx, 0.56, 1.02)
+      ]);
+      group.add(new THREE.Mesh(new THREE.TubeGeometry(runnerCurve, 32, 0.036, 7, false), goldTrim));
+
+      for (const sz of [-0.62, 0.05, 0.62]) {
+        const strutCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(sx, 0.07, sz),
+          new THREE.Vector3(sx, 0.20, sz + 0.08),
+          new THREE.Vector3(sx, 0.34, sz)
+        ]);
+        group.add(new THREE.Mesh(new THREE.TubeGeometry(strutCurve, 10, 0.025, 5, false), goldTrim));
+      }
+
+      const trimCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(sx * 1.18, 1.08, -0.82),
+        new THREE.Vector3(sx * 1.18, 0.65, -0.18),
+        new THREE.Vector3(sx * 1.18, 0.72, 0.58),
+        new THREE.Vector3(sx * 1.18, 0.68, 0.98)
+      ]);
+      group.add(new THREE.Mesh(new THREE.TubeGeometry(trimCurve, 22, 0.028, 6, false), goldTrim));
+    }
+
+    const bellPivot = new THREE.Group();
+    bellPivot.position.set(0, 0.72, -1.16);
+    const bellBody = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 10), goldTrim);
+    bellBody.position.y = -0.1;
+    bellPivot.add(bellBody);
+    const bellClapper = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 6), goldTrim);
+    bellClapper.position.y = -0.21;
+    bellPivot.add(bellClapper);
+    group.add(bellPivot);
+
+    const fairyColors = ['#ff3b5c', '#ffd33d', '#2ef28a', '#48c6ff'];
+    const sleighBulbs = [];
+    for (const sx of [-0.57, 0.57]) {
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const bz = THREE.MathUtils.lerp(-0.92, 0.96, t);
+        const by = 0.64 + Math.sin(t * Math.PI * 2) * 0.14 + (t < 0.25 ? 0.28 : 0);
+        const col = fairyColors[i % fairyColors.length];
+        const mat = new THREE.MeshBasicMaterial({ color: col });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.038, 6, 6), mat);
+        bulb.position.set(sx, by, bz);
+        group.add(bulb);
+        sleighBulbs.push({ mat, baseCol: new THREE.Color(col), phase: i * 0.7 + sx });
       }
     }
-    deerLegs.push(legPair);
-    sleighMesh.add(deer);
+
+    const giftSpecs = [
+      { pos: [-0.24, 0.96, -0.52], size: [0.36, 0.32, 0.34], col: '#d49a28', rib: '#c92238' },
+      { pos: [0.22, 0.98, -0.56], size: [0.36, 0.36, 0.32], col: '#228c56', rib: '#ffe07d' },
+      { pos: [0.02, 1.24, -0.54], size: [0.3, 0.28, 0.3], col: '#2f6ee0', rib: '#ffffff' }
+    ];
+    for (const g of giftSpecs) {
+      const box = new THREE.Mesh(new THREE.BoxGeometry(...g.size), new THREE.MeshStandardMaterial({ color: g.col, roughness: 0.4 }));
+      box.position.set(...g.pos);
+      group.add(box);
+      const rib = new THREE.Mesh(
+        new THREE.BoxGeometry(g.size[0] + 0.02, g.size[1] + 0.02, 0.06),
+        new THREE.MeshStandardMaterial({ color: g.rib, emissive: g.rib, emissiveIntensity: 0.3, metalness: 0.5 })
+      );
+      rib.position.set(...g.pos);
+      group.add(rib);
+    }
+
+    // Santa Claus facing +Z
+    const santa = new THREE.Group();
+    santa.position.set(0, 0.78, 0.05);
+    group.add(santa);
+
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), santaRed);
+    torso.scale.set(1.02, 1.12, 0.95);
+    torso.position.y = 0.32;
+    santa.add(torso);
+
+    const collarFur = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.065, 8, 14), furWhite);
+    collarFur.rotation.x = Math.PI / 2;
+    collarFur.position.y = 0.58;
+    santa.add(collarFur);
+
+    const goldTrimVest = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.06), goldTrim);
+    goldTrimVest.position.set(0, 0.32, 0.29);
+    santa.add(goldTrimVest);
+
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.325, 0.33, 0.09, 12), beltMat);
+    belt.position.y = 0.22;
+    santa.add(belt);
+
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.1, 0.05), goldTrim);
+    buckle.position.set(0, 0.22, 0.32);
+    santa.add(buckle);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), skinMat);
+    head.position.y = 0.72;
+    santa.add(head);
+
+    const beardMain = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), furWhite);
+    beardMain.scale.set(1.05, 1.35, 0.85);
+    beardMain.position.set(0, 0.56, 0.13);
+    santa.add(beardMain);
+
+    for (const s of [-1, 1]) {
+      const mustache = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.08, 4, 6), furWhite);
+      mustache.rotation.z = s * 1.15;
+      mustache.position.set(s * 0.075, 0.66, 0.21);
+      santa.add(mustache);
+
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), beltMat);
+      eye.position.set(s * 0.06, 0.75, 0.175);
+      santa.add(eye);
+    }
+
+    const hatTrim = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.055, 7, 14), furWhite);
+    hatTrim.rotation.x = Math.PI / 2;
+    hatTrim.position.y = 0.85;
+    santa.add(hatTrim);
+
+    const hatCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.86, 0),
+      new THREE.Vector3(0.02, 1.06, -0.05),
+      new THREE.Vector3(0.05, 1.14, -0.22)
+    ]);
+    santa.add(new THREE.Mesh(new THREE.TubeGeometry(hatCurve, 10, 0.11, 7, false), santaRed));
+
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.058, 7, 7), furWhite);
+    pom.position.set(0.05, 1.14, -0.24);
+    santa.add(pom);
+
+    const reinArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.26, 5, 7), santaRed);
+    reinArm.position.set(-0.26, 0.44, 0.24);
+    reinArm.rotation.x = 1.15;
+    santa.add(reinArm);
+
+    const waveArmPivot = new THREE.Group();
+    waveArmPivot.position.set(0.32, 0.48, 0.08);
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.26, 5, 7), santaRed);
+    arm.position.set(0.1, 0.14, 0.06);
+    arm.rotation.z = -0.68;
+    waveArmPivot.add(arm);
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.028, 5, 10), furWhite);
+    cuff.position.set(0.2, 0.24, 0.08);
+    cuff.rotation.z = -0.68;
+    waveArmPivot.add(cuff);
+    const glove = new THREE.Mesh(new THREE.SphereGeometry(0.068, 7, 7), beltMat);
+    glove.position.set(0.24, 0.29, 0.1);
+    waveArmPivot.add(glove);
+    santa.add(waveArmPivot);
+
+    const sleighWarmLight = new THREE.PointLight('#ffdf9e', 2.4, 9, 1.3);
+    sleighWarmLight.position.set(0, 1.6, 1.8);
+    group.add(sleighWarmLight);
+
+    return { group, waveArmPivot, bellPivot, sleighBulbs };
   }
-  santaPivot.add(sleighMesh);
+
+  // Assemble full Santa Convoy facing strictly +Z (Rudolph leading forward!)
+  const santaConvoy = new THREE.Group();
+  const sleighBundle = createHeroOrnateSleighAndSanta();
+  sleighBundle.group.position.set(0, 0, -1.9);
+  santaConvoy.add(sleighBundle.group);
+
+  const heroReindeerSlots = [
+    { x: 0, y: 0.56, z: 2.65, lead: true, phase: 0.0 },
+    { x: -0.58, y: 0.5, z: 1.05, lead: false, phase: 1.1 },
+    { x: 0.58, y: 0.5, z: 1.05, lead: false, phase: 2.2 }
+  ];
+  const heroReindeer = heroReindeerSlots.map((s) => {
+    const r = createHeroReindeer(s.lead);
+    r.root.position.set(s.x, s.y, s.z);
+    r.baseY = s.y;
+    r.phase = s.phase;
+    santaConvoy.add(r.root);
+    return r;
+  });
+
+  const reinMat = new THREE.LineBasicMaterial({ color: '#ffe082', transparent: true, opacity: 0.85 });
+  const reinPts = [];
+  for (const r of heroReindeer) {
+    reinPts.push(new THREE.Vector3(r.root.position.x * 0.45, 1.15, -1.25));
+    reinPts.push(new THREE.Vector3(r.root.position.x, r.root.position.y + 0.35, r.root.position.z + 0.35));
+  }
+  santaConvoy.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(reinPts), reinMat));
+
+  santaConvoy.scale.setScalar(0.5);
+  scene.add(santaConvoy);
+
+  // Sparkling gold sleigh dust trail behind sleigh
+  const trailMax = 120;
+  const trailPos = new Float32Array(trailMax * 3);
+  const trailLife = new Float32Array(trailMax);
+  const trailVel = [];
+  let trailCursor = 0;
+  let trailAccum = 0;
+  for (let i = 0; i < trailMax; i++) {
+    trailPos[i * 3 + 1] = -999;
+    trailVel.push(new THREE.Vector3());
+  }
+  const trailGeo = new THREE.BufferGeometry();
+  trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+  const trailPoints = new THREE.Points(
+    trailGeo,
+    new THREE.PointsMaterial({
+      size: 0.38,
+      map: softGlowTex,
+      color: '#ffe49e',
+      transparent: true,
+      opacity: 0.88,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  trailPoints.frustumCulled = false;
+  scene.add(trailPoints);
+
+  const evalSantaOrbit = (angle, out) => {
+    out.set(
+      Math.sin(angle) * 4.2,
+      4.45 + Math.sin(angle * 2.0) * 0.32,
+      Math.cos(angle) * 3.1
+    );
+    return out;
+  };
+  const santaCurrPos = new THREE.Vector3();
+  const santaNextPos = new THREE.Vector3();
 
   // 3D Snowfall inside preview stage
   const snowCount = 320;
@@ -948,15 +1425,79 @@ let previewTreeStyle = 'nordic';
       treeStar.rotation.y = t * 0.9;
     }
 
-    // Orbit Santa & Reindeer with animated galloping legs
-    santaPivot.rotation.y = t * 0.42;
-    santaPivot.position.y = 4.2 + Math.sin(t * 1.4) * 0.35;
-    deerLegs.forEach((pair, dIdx) => {
-      pair.forEach((item) => {
-        const phase = t * 9.0 + dIdx * 1.1 + (item.isFront ? 0 : Math.PI) + item.side * 0.5;
-        item.leg.rotation.x = Math.sin(phase) * 0.72;
-      });
-    });
+    // Orbit Santa & sculpted Reindeer forward along tangent vector (Rudolph red nose leading!)
+    const orbitAngle = t * 0.48;
+    evalSantaOrbit(orbitAngle, santaCurrPos);
+    evalSantaOrbit(orbitAngle + 0.04, santaNextPos);
+    santaConvoy.position.copy(santaCurrPos);
+    santaConvoy.lookAt(santaNextPos);
+    santaConvoy.rotateZ(-0.12);
+    santaConvoy.updateMatrixWorld();
+
+    const gallopSpeed = 8.4;
+    for (const r of heroReindeer) {
+      const g = t * gallopSpeed + r.phase;
+      r.root.position.y = r.baseY + Math.sin(g) * 0.18;
+      r.root.rotation.x = Math.cos(g) * 0.11;
+      r.neckPivot.rotation.x = Math.sin(g - 0.5) * 0.15;
+      r.headPivot.rotation.x = -Math.sin(g - 0.3) * 0.1;
+      r.tail.rotation.y = Math.sin(g * 1.5) * 0.25;
+
+      const fl = Math.sin(g);
+      const fr = Math.sin(g + 0.55);
+      const bl = Math.sin(g + Math.PI);
+      const br = Math.sin(g + Math.PI + 0.55);
+
+      r.legs.fl.upperPivot.rotation.x = fl * 0.85 - 0.16;
+      r.legs.fl.lowerPivot.rotation.x = Math.max(0, -fl * 1.0 + 0.38);
+
+      r.legs.fr.upperPivot.rotation.x = fr * 0.85 - 0.16;
+      r.legs.fr.lowerPivot.rotation.x = Math.max(0, -fr * 1.0 + 0.38);
+
+      r.legs.bl.upperPivot.rotation.x = bl * 0.78 + 0.14;
+      r.legs.bl.lowerPivot.rotation.x = -Math.max(0, bl * 0.9 + 0.25);
+
+      r.legs.br.upperPivot.rotation.x = br * 0.78 + 0.14;
+      r.legs.br.lowerPivot.rotation.x = -Math.max(0, br * 0.9 + 0.25);
+    }
+
+    sleighBundle.waveArmPivot.rotation.z = Math.sin(t * 3.8) * 0.34;
+    sleighBundle.bellPivot.rotation.x = Math.sin(t * 6.2) * 0.24;
+    for (const b of sleighBundle.sleighBulbs) {
+      const lum = 0.55 + 0.45 * Math.sin(t * 5.2 + b.phase);
+      b.mat.color.copy(b.baseCol).multiplyScalar(0.5 + lum * 0.75);
+    }
+
+    trailAccum += dt;
+    if (trailAccum >= 0.03) {
+      trailAccum = 0;
+      const rearLocal = new THREE.Vector3((Math.random() - 0.5) * 0.7, 0.25, -3.2);
+      rearLocal.applyMatrix4(santaConvoy.matrixWorld);
+      const idx = trailCursor;
+      trailCursor = (trailCursor + 1) % trailMax;
+      trailPos[idx * 3] = rearLocal.x;
+      trailPos[idx * 3 + 1] = rearLocal.y;
+      trailPos[idx * 3 + 2] = rearLocal.z;
+      trailVel[idx].set((Math.random() - 0.5) * 0.4, -0.35 - Math.random() * 0.25, (Math.random() - 0.5) * 0.4);
+      trailLife[idx] = 1.0;
+    }
+    let trailDirty = false;
+    for (let i = 0; i < trailMax; i++) {
+      if (trailLife[i] > 0) {
+        trailLife[i] -= dt * 0.65;
+        trailPos[i * 3] += trailVel[i].x * dt;
+        trailPos[i * 3 + 1] += trailVel[i].y * dt;
+        trailPos[i * 3 + 2] += trailVel[i].z * dt;
+        if (trailLife[i] <= 0) {
+          trailLife[i] = 0;
+          trailPos[i * 3 + 1] = -999;
+        }
+        trailDirty = true;
+      }
+    }
+    if (trailDirty) {
+      trailGeo.attributes.position.needsUpdate = true;
+    }
 
     // Update 3D preview snowfall
     const drawCount = Math.floor(snowCount * previewSnowAmount);
