@@ -98,7 +98,7 @@ const I18N = {
       '<strong>スリープ抑止（任意設定）</strong>：「画面スリープを抑止」がONの間のみ、Windows の省電力APIを用いて画面消灯を防ぎます。',
     p5Title: '同梱ライブラリおよび音響生成',
     p5Body:
-      '本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon）をパッケージ内にローカル同梱しています。また環境音・クリスマス音楽は Web Audio API による完全オリジナルのプロシージャル生成であり、外部音源の取得や通信は行いません。',
+      '本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon）をパッケージ内にローカル同梱しています。また、ジングルベル・きよしこの夜などのパブリックドメイン（著作権消滅）クリスマス名曲および冬環境音は Web Audio API によりアプリ内でリアルタイム演奏されるため、外部音源のダウンロードや通信は一切行いません。',
     p6Title: 'お子様のプライバシーおよび改定',
     p6Body:
       '個人情報を一切扱わないため、13歳未満のお子様を含む全年齢層の方に安心してお使いいただけます。今後ポリシーを変更する場合は、本ページ上の最終改定日を更新して公開いたします。',
@@ -178,7 +178,7 @@ const I18N = {
     p4List3: '<strong>Sleep Prevention (Optional)</strong>: Keeps your screen awake only while enabled by you.',
     p5Title: 'Bundled Open-Source Software & Audio',
     p5Body:
-      'Bundles MIT-licensed Electron, Three.js, and Luxon locally inside the package. Ambient wind, fireplace crackle, ice chimes, and holiday music-box bells are synthesized procedurally via Web Audio API with zero network audio downloads.',
+      'Bundles MIT-licensed Electron, Three.js, and Luxon locally inside the package. Public-domain Christmas classics (Jingle Bells, Silent Night, We Wish You a Merry Christmas, etc.) and winter ambience are synthesized locally via Web Audio API with zero network audio downloads.',
     p6Title: 'Children’s Privacy & Updates',
     p6Body:
       'Because zero personal data is ever collected, the application is safe for users of all ages, including children under 13. Policy updates will appear on this page with an updated date.',
