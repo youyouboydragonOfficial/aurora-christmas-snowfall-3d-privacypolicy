@@ -91,14 +91,14 @@ const I18N = {
     p4Body:
       'デスクトップインテリア体験を提供するため、以下のローカル OS 機能のみを使用し、カメラ・マイク・位置情報・個人ファイルへのアクセス権限は一切要求しません（システム側で拒否設定済み）。',
     p4List1:
-      '<strong>時刻の算出</strong>：外部ライブラリ「Luxon」とシステム時計（および任意のHTTPS誤差補正値）を組み合わせ、ローカルで正確な時刻とカウントダウンを計算します。',
+      '<strong>時刻の算出</strong>：外部ライブラリ「Luxon」とシステム時計（および任意のHTTPS誤差補正値）を組み合わせ、ローカルで正確な時刻・季節カウントダウン・時間帯ライティングを計算します。',
     p4List2:
-      '<strong>ディスプレイ配置情報</strong>：マルチモニター環境でフルスクリーンウィンドウを適切に配置するためローカル参照のみ行います。',
+      '<strong>ディスプレイ・壁紙・省電力制御</strong>：マルチモニター配置、デスクトップライブ壁紙モード（ウィンドウ階層配置）、無操作経過秒数のみ参照するスクリーンセーバー（キー入力やマウス内容の記録・監視は一切行いません）、および他アプリ最大化時のGPU描画自動停止（負荷保護）のため、ローカル OS API のみを参照します。',
     p4List3:
       '<strong>スリープ抑止（任意設定）</strong>：「画面スリープを抑止」がONの間のみ、Windows の省電力APIを用いて画面消灯を防ぎます。',
     p5Title: '同梱ライブラリおよび収録音源',
     p5Body:
-      '本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon）をパッケージ内にローカル同梱しています。また、オーケストラ・吹奏楽・ピアノで収録されたパブリックドメイン／CC BY 3.0 のクリスマス名曲9曲および冬の自然環境音（冬風・暖炉）をアプリ内にオフライン同梱しており、再生時の外部音声ストリーミング通信は一切行いません。',
+      '本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon、Koffi）をパッケージ内にローカル同梱しています。また、オーケストラ・吹奏楽・ピアノで収録されたパブリックドメイン／CC BY 3.0 のクリスマス名曲9曲および冬の自然環境音（冬風・暖炉）をアプリ内にオフライン同梱しており、再生時の外部音声ストリーミング通信は一切行いません。',
     p6Title: 'お子様のプライバシーおよび改定',
     p6Body:
       '個人情報を一切扱わないため、13歳未満のお子様を含む全年齢層の方に安心してお使いいただけます。今後ポリシーを変更する場合は、本ページ上の最終改定日を更新して公開いたします。',
@@ -173,12 +173,12 @@ const I18N = {
     p4Title: 'Local Windows OS Capabilities',
     p4Body:
       'To deliver a multi-monitor desktop sanctuary, only the following local APIs are accessed, while camera, microphone, location, and personal files are explicitly denied:',
-    p4List1: '<strong>Time Calculation</strong>: Uses the bundled Luxon library with your system clock (plus optional HTTPS offset) locally.',
-    p4List2: '<strong>Display Bounds</strong>: Read locally to size full-screen windows across your connected monitors.',
+    p4List1: '<strong>Time & Season Calculation</strong>: Uses the bundled Luxon library with your system clock (plus optional HTTPS offset) locally for time-of-day lighting and seasonal countdowns.',
+    p4List2: '<strong>Display, Wallpaper & Smart Eco</strong>: Uses local Windows OS APIs solely for multi-monitor layout, behind-icon desktop wallpaper placement, elapsed idle-seconds checking (zero keystroke or mouse logging), and GPU auto-pause when covered by other maximized apps.',
     p4List3: '<strong>Sleep Prevention (Optional)</strong>: Keeps your screen awake only while enabled by you.',
     p5Title: 'Bundled Open-Source Software & Audio',
     p5Body:
-      'Bundles MIT-licensed Electron, Three.js, and Luxon locally inside the package. Nine studio-recorded Public Domain and CC BY 3.0 Christmas classics plus real field-recorded winter wind and fireplace loops are bundled offline with zero external audio streaming.',
+      'Bundles MIT-licensed Electron, Three.js, Luxon, and Koffi locally inside the package. Nine studio-recorded Public Domain and CC BY 3.0 Christmas classics plus real field-recorded winter wind and fireplace loops are bundled offline with zero external audio streaming.',
     p6Title: 'Children’s Privacy & Updates',
     p6Body:
       'Because zero personal data is ever collected, the application is safe for users of all ages, including children under 13. Policy updates will appear on this page with an updated date.',

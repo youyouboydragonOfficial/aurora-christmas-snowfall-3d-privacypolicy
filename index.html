@@ -83,7 +83,7 @@
         </div>
 
         <div class="hero-meta-row">
-          <div class="meta-chip"><span data-i18n="chipVersionLabel">対象バージョン</span>: <strong>v1.3.0</strong></div>
+          <div class="meta-chip"><span data-i18n="chipVersionLabel">対象バージョン</span>: <strong>v1.4.0</strong></div>
           <div class="meta-chip"><span data-i18n="chipUpdatedLabel">最終改定日</span>: <strong data-i18n="chipUpdatedVal">2026年12月6日</strong></div>
           <div class="meta-chip"><span data-i18n="chipDevLabel">開発者</span>: <strong>youyouboydragon_studio</strong></div>
         </div>
@@ -212,15 +212,15 @@
           <h3><span class="policy-num">04</span><span data-i18n="p4Title">Windows OS 機能・権限の利用範囲</span></h3>
           <p data-i18n="p4Body">デスクトップインテリア体験を提供するため、以下のローカル OS 機能のみを使用し、カメラ・マイク・位置情報・個人ファイルへのアクセス権限は一切要求しません（システム側で拒否設定済み）。</p>
           <ul>
-            <li data-i18n="p4List1"><strong>時刻の算出</strong>：外部ライブラリ「Luxon」とシステム時計（および任意のHTTPS誤差補正値）を組み合わせ、ローカルで正確な時刻とカウントダウンを計算します。</li>
-            <li data-i18n="p4List2"><strong>ディスプレイ配置情報</strong>：マルチモニター環境でフルスクリーンウィンドウを適切に配置するためローカル参照のみ行います。</li>
+            <li data-i18n="p4List1"><strong>時刻の算出</strong>：外部ライブラリ「Luxon」とシステム時計（および任意のHTTPS誤差補正値）を組み合わせ、ローカルで正確な時刻・季節カウントダウン・時間帯ライティングを計算します。</li>
+            <li data-i18n="p4List2"><strong>ディスプレイ・壁紙・省電力制御</strong>：マルチモニター配置、デスクトップライブ壁紙モード（ウィンドウ階層配置）、無操作経過秒数のみ参照するスクリーンセーバー（キー入力やマウス内容の記録・監視は一切行いません）、および他アプリ最大化時のGPU描画自動停止（負荷保護）のため、ローカル OS API のみを参照します。</li>
             <li data-i18n="p4List3"><strong>スリープ抑止（任意設定）</strong>：「画面スリープを抑止」がONの間のみ、Windows の省電力APIを用いて画面消灯を防ぎます。</li>
           </ul>
         </article>
 
         <article class="policy-card tilt-card reveal">
           <h3><span class="policy-num">05</span><span data-i18n="p5Title">同梱ライブラリおよび収録音源</span></h3>
-          <p data-i18n="p5Body">本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon）をパッケージ内にローカル同梱しています。また、オーケストラ・吹奏楽・ピアノで収録されたパブリックドメイン／CC BY 3.0 のクリスマス名曲9曲および冬の自然環境音（冬風・暖炉）をアプリ内にオフライン同梱しており、再生時の外部音声ストリーミング通信は一切行いません。</p>
+          <p data-i18n="p5Body">本アプリは MIT License のオープンソースソフトウェア（Electron、Three.js、Luxon、Koffi）をパッケージ内にローカル同梱しています。また、オーケストラ・吹奏楽・ピアノで収録されたパブリックドメイン／CC BY 3.0 のクリスマス名曲9曲および冬の自然環境音（冬風・暖炉）をアプリ内にオフライン同梱しており、再生時の外部音声ストリーミング通信は一切行いません。</p>
         </article>
 
         <article class="policy-card tilt-card reveal">
